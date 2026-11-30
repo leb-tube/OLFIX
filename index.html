@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1257,7 +1257,7 @@
 </style>
 </head>
 <body>
-    <!-- الهيدر -->
+    
     <header>
         <div class="container">
             <div class="header-top">
@@ -1301,9 +1301,9 @@
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
+    
     <div class="container">
-        <!-- شريط التصفية الأفقي -->
+        
         <div class="filters-bar">
             <div class="filter-group">
                 <label><i class="fas fa-tag"></i> التصنيف</label>
@@ -1348,7 +1348,7 @@
             </div>
         </div>
         
-        <!-- منطقة المنتجات -->
+        
         <main class="products-area">
             <div class="section-title">
                 <h2><i class="fas fa-fire"></i> أحدث الإعلانات</h2>
@@ -1363,7 +1363,7 @@
         </main>
     </div>
 
-    <!-- خريطة تحديد الموقع -->
+    
     <div class="location-map-container" id="locationMapContainer">
         <h3><i class="fas fa-map-marked-alt"></i> تحديد الموقع على الخريطة</h3>
         <p>انقر على الخريطة لتحديد موقعك أو استخدم أزرار التحكم</p>
@@ -1397,7 +1397,7 @@
         </div>
     </div>
 
-    <!-- نافذة عرض المنتج -->
+    
     <div class="modal-overlay" id="productModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1405,7 +1405,7 @@
                 <button class="close-modal" id="closeProductModal">&times;</button>
             </div>
             <div class="modal-body">
-                <!-- إضافة عدد المشاهدات -->
+                
                 <div class="modal-views">
                     <i class="fas fa-eye"></i>
                     <span id="modalProductViews">0</span> مشاهدة
@@ -1489,7 +1489,7 @@
         </div>
     </div>
 
-    <!-- نافذة البيع/التعديل -->
+    
     <div class="modal-overlay" id="sellModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1573,7 +1573,7 @@
         </div>
     </div>
 
-    <!-- نافذة تسجيل الدخول/التسجيل -->
+    
 <div class="modal-overlay" id="authModal">
     <div class="modal-content">
         <div class="modal-header">
@@ -1596,7 +1596,7 @@
                     <label for="loginPassword">كلمة المرور *</label>
                     <input type="password" id="loginPassword" class="form-control" placeholder="********" required>
                     
-                    <!-- رابط نسيت كلمة المرور -->
+                    
                     <div class="forgot-password-link" style="text-align: left; margin-top: 8px; margin-bottom: 15px;">
                         <a href="#" id="forgotPasswordLink" style="color: #007bff; text-decoration: none; font-size: 14px;">
                             <i class="fas fa-key" style="margin-left: 5px;"></i>
@@ -1644,7 +1644,7 @@
     </div>
 </div>
 
-<!-- نافذة منبثقة لنسيت كلمة المرور -->
+
 <div id="forgotPasswordModal" class="modal-overlay" style="display: none; z-index: 10001;">
     <div class="modal-content" style="max-width: 450px;">
         <div class="modal-header">
@@ -1656,7 +1656,7 @@
         </div>
         
         <div class="modal-body">
-            <!-- رسائل التحميل والنجاح/خطأ -->
+            
             <div id="resetStatus" style="display: none; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
                 <div id="resetMessage" style="display: flex; align-items: center; gap: 10px;">
                     <i class="fas fa-spinner fa-spin" id="resetSpinner" style="display: none;"></i>
@@ -1687,7 +1687,7 @@
     </div>
 </div>
 
-    <!-- نافذة إعلاناتي -->
+    
     <div class="modal-overlay" id="myAdsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1705,7 +1705,7 @@
         </div>
     </div>
 
-    <!-- مكتبات JavaScript -->
+    
     <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -1716,9 +1716,9 @@
             crossorigin=""></script>
 
     <script>
-        // ==========================================
-        // تهيئة Firebase
-        // ==========================================
+
+
+
         const firebaseConfig = {
             apiKey: "AIzaSyAAJt-prWUmY_SG6bN5i_lzvBxCS4Ytfrs",
             authDomain: "leb-olfix.firebaseapp.com",
@@ -1743,9 +1743,8 @@
             console.error('❌ Error initializing Firebase:', error);
         }
 
-        // ==========================================
-        // حالات التطبيق
-        // ==========================================
+
+
         let currentUser = null;
         let currentProducts = [];
         let isEditing = false;
@@ -1754,9 +1753,8 @@
         let productSwiper = null;
         const IMGBB_API_KEY = '662d14c7d69fecc81002b913c98818f6';
 
-        // ==========================================
-        // دوال المساعدة العامة
-        // ==========================================
+
+
         function getLocationName(code) {
             const locations = {
                 'beirut': 'بيروت',
@@ -1821,18 +1819,16 @@
             return 'الآن';
         }
 
-        // ==========================================
-        // دوال الإشعارات والتحميل
-        // ==========================================
+
+
         function showNotification(message, type = 'info') {
-            // إزالة الإشعارات السابقة
+
             const existingNotification = document.querySelector('.notification');
             if (existingNotification) {
                 existingNotification.style.animation = 'slideOut 0.3s ease forwards';
                 setTimeout(() => existingNotification.remove(), 300);
             }
-            
-            // إنشاء إشعار جديد
+
             const notification = document.createElement('div');
             notification.className = `notification ${type}`;
             notification.innerHTML = `
@@ -1841,8 +1837,7 @@
             `;
             
             document.body.appendChild(notification);
-            
-            // إزالة الإشعار بعد 3 ثواني
+
             setTimeout(() => {
                 notification.style.animation = 'slideOut 0.3s ease forwards';
                 setTimeout(() => notification.remove(), 300);
@@ -1869,9 +1864,8 @@
             if (loading) loading.remove();
         }
 
-        // ==========================================
-        // دوال المصادقة
-        // ==========================================
+
+
         function setupAuthStateListener() {
             if (!auth) return;
             
@@ -2037,9 +2031,8 @@
             }
         }
 
-        // ==========================================
-        // دوال الخريطة
-        // ==========================================
+
+
         let map = null;
         let marker = null;
         let selectedLat = null;
@@ -2048,22 +2041,19 @@
 
         function initMap() {
             if (map) return;
-            
-            // إحداثيات لبنان الافتراضية
+
             const defaultLat = 33.8547;
             const defaultLng = 35.8623;
             
             try {
-                // إنشاء الخريطة
+
                 map = L.map('locationMap').setView([defaultLat, defaultLng], 9);
-                
-                // إضافة طبقة الخريطة
+
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '© OpenStreetMap contributors',
                     maxZoom: 18,
                 }).addTo(map);
-                
-                // حدث النقر على الخريطة
+
                 map.on('click', function(e) {
                     selectedLat = e.latlng.lat;
                     selectedLng = e.latlng.lng;
@@ -2133,9 +2123,8 @@
             if (selectedLocationInfo) selectedLocationInfo.style.display = 'none';
         }
 
-        // ==========================================
-        // دوال إدارة المنتجات والمشاهدات
-        // ==========================================
+
+
         async function loadProducts() {
             try {
                 showLoading('جاري تحميل المنتجات...');
@@ -2272,8 +2261,7 @@
             document.getElementById('modalProductPhone').textContent = product.sellerPhone || 'غير متوفر';
             document.getElementById('modalProductSeller').textContent = product.sellerName || 'مستخدم OLFIX';
             document.getElementById('modalProductViews').textContent = product.views || 0;
-            
-            // تحديث الصور
+
             const swiperWrapper = document.getElementById('productSwiperWrapper');
             const images = product.imageUrls || ['https://via.placeholder.com/800x400?text=No+Image'];
             
@@ -2301,8 +2289,7 @@
                     },
                 });
             }
-            
-            // تحديث أزرار الاتصال
+
             const whatsappBtn = document.getElementById('whatsappBtn');
             const callBtn = document.getElementById('callBtn');
             
@@ -2326,14 +2313,13 @@
             }
             
             modal.style.display = 'flex';
-            
-            // زيادة عدد المشاهدات عند فتح النافذة
+
             if (db && product.id) {
                 try {
                     await db.collection('products').doc(product.id).update({
                         views: firebase.firestore.FieldValue.increment(1)
                     });
-                    // تحديث العدد المعروض
+
                     document.getElementById('modalProductViews').textContent = (product.views || 0) + 1;
                 } catch (error) {
                     console.error('Error updating views:', error);
@@ -2341,9 +2327,8 @@
             }
         }
 
-        // ==========================================
-        // دوال إدارة الإعلانات الشخصية
-        // ==========================================
+
+
         async function loadMyAds(userId) {
             if (!db || !userId) return;
             
@@ -2428,12 +2413,10 @@
                 if (!db || !currentUser) {
                     throw new Error('لا يمكن الوصول إلى قاعدة البيانات');
                 }
-                
-                // تعيين وضع التعديل
+
                 isEditing = true;
                 currentEditAdId = adId;
-                
-                // جلب بيانات الإعلان
+
                 const adDoc = await db.collection('products').doc(adId).get();
                 
                 if (!adDoc.exists) {
@@ -2441,13 +2424,11 @@
                 }
                 
                 const adData = adDoc.data();
-                
-                // التحقق من ملكية الإعلان
+
                 if (adData.sellerId !== currentUser.uid) {
                     throw new Error('أنت لست مالك هذا الإعلان');
                 }
-                
-                // ملء النموذج ببيانات الإعلان
+
                 document.getElementById('productTitle').value = adData.name || '';
                 document.getElementById('productCategory').value = adData.category || '';
                 document.getElementById('productPrice').value = adData.price || '';
@@ -2455,16 +2436,14 @@
                 document.getElementById('sellerPhone').value = adData.sellerPhone || '';
                 document.getElementById('productLocation').value = adData.location || '';
                 document.getElementById('editAdId').value = adId;
-                
-                // تحديد حالة المنتج
+
                 if (adData.condition) {
                     const conditionRadio = document.querySelector(`input[name="productCondition"][value="${adData.condition}"]`);
                     if (conditionRadio) {
                         conditionRadio.checked = true;
                     }
                 }
-                
-                // عرض الصور الحالية
+
                 const uploadedImages = document.getElementById('uploadedImages');
                 if (uploadedImages && adData.imageUrls) {
                     uploadedImages.innerHTML = adData.imageUrls.map((url, index) => `
@@ -2474,8 +2453,7 @@
                         </div>
                     `).join('');
                 }
-                
-                // تغيير واجهة النافذة
+
                 const submitBtn = document.getElementById('submitBtn');
                 const modalTitle = document.getElementById('sellModalTitle');
                 
@@ -2489,8 +2467,7 @@
                     modalTitle.textContent = 'تعديل الإعلان';
                     modalTitle.innerHTML = '<i class="fas fa-edit"></i> تعديل الإعلان';
                 }
-                
-                // فتح نافذة البيع
+
                 closeMyAdsModal();
                 showSellModal();
                 
@@ -2526,13 +2503,11 @@
                 if (adData.sellerId !== currentUser.uid) {
                     throw new Error('أنت لست مالك هذا الإعلان');
                 }
-                
-                // حذف الإعلان من Firestore
+
                 await db.collection('products').doc(adId).delete();
                 
                 showNotification('تم حذف الإعلان بنجاح', 'success');
-                
-                // تحديث القائمة
+
                 await loadMyAds(currentUser.uid);
                 await loadProducts();
                 
@@ -2544,16 +2519,14 @@
             }
         }
 
-        // ==========================================
-        // دوال النموذج الرئيسي
-        // ==========================================
+
+
         function setupSellForm() {
             const sellForm = document.getElementById('sellForm');
             if (!sellForm) return;
             
             sellForm.addEventListener('submit', handleSellFormSubmit);
-            
-            // إعداد رفع الصور
+
             const uploadArea = document.getElementById('uploadArea');
             const imageUpload = document.getElementById('imageUpload');
             
@@ -2571,8 +2544,7 @@
             const container = document.getElementById('uploadedImages');
             
             if (!container) return;
-            
-            // مسح الصور السابقة فقط إذا لم نكن في وضع التعديل
+
             if (!isEditing) {
                 container.innerHTML = '';
             }
@@ -2616,15 +2588,13 @@
             const sellerPhone = document.getElementById('sellerPhone').value;
             const productLocation = document.getElementById('productLocation').value;
             const imageFiles = Array.from(document.getElementById('imageUpload').files);
-            
-            // التحقق من البيانات
+
             if (!productTitle || !productCategory || !productPrice || !productCondition || 
                 !productDescription || !sellerPhone || !productLocation) {
                 showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
                 return;
             }
-            
-            // التحقق من الصور للإعلانات الجديدة
+
             if (!isEditing && imageFiles.length === 0) {
                 showNotification('يرجى رفع صورة واحدة على الأقل', 'error');
                 return;
@@ -2635,8 +2605,7 @@
                 showNotification('يرجى إدخال سعر صحيح أكبر من الصفر', 'error');
                 return;
             }
-            
-            // تفعيل وضع التحميل
+
             isUploading = true;
             const submitBtn = e.target.querySelector('button[type="submit"]');
             const originalText = submitBtn?.textContent;
@@ -2650,8 +2619,7 @@
             
             try {
                 let imageUrls = [];
-                
-                // رفع الصور إذا كانت هناك صور جديدة
+
                 if (imageFiles.length > 0) {
                     for (const file of imageFiles) {
                         const formData = new FormData();
@@ -2672,8 +2640,7 @@
                         }
                     }
                 }
-                
-                // إذا كان في وضع التعديل
+
                 if (isEditing && currentEditAdId) {
                     const adId = currentEditAdId;
                     const productData = {
@@ -2686,8 +2653,7 @@
                         sellerPhone: sellerPhone,
                         updatedAt: FieldValue.serverTimestamp()
                     };
-                    
-                    // إذا تم رفع صور جديدة، إضافتها للبيانات
+
                     if (imageUrls.length > 0) {
                         productData.imageUrls = imageUrls;
                     }
@@ -2696,7 +2662,7 @@
                     showNotification('تم تحديث الإعلان بنجاح', 'success');
                     
                 } else {
-                    // نشر إعلان جديد
+
                     if (imageUrls.length === 0) {
                         throw new Error('لم يتم رفع الصور بشكل صحيح');
                     }
@@ -2721,13 +2687,11 @@
                     await db.collection('products').add(productData);
                     showNotification('تم نشر الإعلان بنجاح!', 'success');
                 }
-                
-                // إعادة تعيين وإغلاق
+
                 resetEditMode();
                 resetMap();
                 closeSellModal();
-                
-                // تحديث البيانات
+
                 await loadProducts();
                 if (currentUser) {
                     await loadMyAds(currentUser.uid);
@@ -2778,9 +2742,8 @@
             document.getElementById('imageUpload').value = '';
         }
 
-        // ==========================================
-        // دوال النوافذ المنبثقة
-        // ==========================================
+
+
         function showSellModal() {
             const modal = document.getElementById('sellModal');
             if (modal) {
@@ -2851,9 +2814,8 @@
             document.getElementById(`${tab}Form`)?.classList.add('active');
         }
 
-        // ==========================================
-        // دوال البحث والتصفية
-        // ==========================================
+
+
         function handleSearch() {
             const searchTerm = document.getElementById('searchInput').value.trim();
             if (searchTerm) {
@@ -2970,11 +2932,10 @@
             return sorted;
         }
 
-        // ==========================================
-        // إعداد أحداث التطبيق
-        // ==========================================
+
+
         function setupEventListeners() {
-            // أحداث النوافذ المنبثقة
+
             document.getElementById('sellBtn')?.addEventListener('click', () => {
                 if (!currentUser) {
                     showAuthModal();
@@ -3025,8 +2986,7 @@
             document.getElementById('filterCondition')?.addEventListener('change', applyFilters);
             document.getElementById('filterSort')?.addEventListener('change', applyFilters);
             document.getElementById('locationInput')?.addEventListener('change', applyFilters);
-            
-            // أحداث الخريطة
+
             document.getElementById('openMapBtn')?.addEventListener('click', function() {
                 document.getElementById('locationMapContainer').classList.add('active');
                 setTimeout(() => {
@@ -3087,9 +3047,8 @@
             });
         }
 
-        // ==========================================
-        // تهيئة التطبيق
-        // ==========================================
+
+
         function initApp() {
             console.log('🚀 OLFIX-LEB Application initialized');
             
@@ -3099,12 +3058,10 @@
             loadProducts();
         }
 
-        // ==========================================
-        // تشغيل التطبيق
-        // ==========================================
+
+
         document.addEventListener('DOMContentLoaded', initApp);
 
-        // جعل الدوال متاحة عالمياً
         window.editAd = editAd;
         window.deleteAd = deleteAd;
         window.resetFilters = resetFilters;
@@ -3116,36 +3073,29 @@
         window.showMyAdsModal = showMyAdsModal;
         window.closeAllModals = closeAllModals;
         window.closeSellModal = closeSellModal;
-//===============resetpassword===================
-// ========== نظام إعادة تعيين كلمة المرور ==========
 
-// متغيرات النظام
+
+
 let isSendingReset = false;
 
-// دالة فتح نافذة نسيت كلمة المرور
 function openForgotPasswordModal() {
     console.log('🔓 فتح نافذة إعادة تعيين كلمة المرور');
-    
-    // إغلاق نافذة المصادقة أولاً إذا كانت مفتوحة
+
     const authModal = document.getElementById('authModal');
     if (authModal && authModal.style.display === 'flex') {
         authModal.style.display = 'none';
     }
-    
-    // الحصول على البريد من نموذج تسجيل الدخول إن وجد
+
     const loginEmail = document.getElementById('loginEmail');
     if (loginEmail && loginEmail.value) {
         document.getElementById('resetEmail').value = loginEmail.value;
     }
-    
-    // إظهار النافذة المنبثقة
+
     const modal = document.getElementById('forgotPasswordModal');
     modal.style.display = 'flex';
-    
-    // إعادة تعيين الرسالة
+
     resetResetStatus();
-    
-    // تركيز على حقل الإيميل
+
     setTimeout(() => {
         const emailInput = document.getElementById('resetEmail');
         if (emailInput) {
@@ -3155,22 +3105,18 @@ function openForgotPasswordModal() {
     }, 100);
 }
 
-// دالة إغلاق نافذة نسيت كلمة المرور
 function closeForgotPasswordModal() {
     console.log('🔒 إغلاق نافذة إعادة تعيين كلمة المرور');
     
     const modal = document.getElementById('forgotPasswordModal');
     modal.style.display = 'none';
-    
-    // إعادة تعيين الحقول
+
     document.getElementById('resetEmail').value = '';
     resetResetStatus();
-    
-    // إعادة تفعيل الأزرار
+
     enableResetButton();
 }
 
-// دالة إعادة تعيين حالة الرسالة
 function resetResetStatus() {
     const statusDiv = document.getElementById('resetStatus');
     const messageDiv = document.getElementById('resetMessage');
@@ -3180,40 +3126,32 @@ function resetResetStatus() {
     statusDiv.style.display = 'none';
     spinner.style.display = 'none';
     textSpan.textContent = '';
-    
-    // إزالة جميع الفئات
+
     statusDiv.className = '';
 }
 
-// دالة عرض رسالة الحالة
 function showResetStatus(message, type = 'info') {
     const statusDiv = document.getElementById('resetStatus');
     const messageDiv = document.getElementById('resetMessage');
     const spinner = document.getElementById('resetSpinner');
     const textSpan = document.getElementById('resetText');
-    
-    // إعداد الرسالة
+
     textSpan.textContent = message;
-    
-    // إعداد النوع (نجاح/خطأ/معلومات)
+
     statusDiv.className = `reset-${type}`;
-    
-    // إظهار أو إخفاء spinner
+
     if (type === 'loading') {
         spinner.style.display = 'inline-block';
         statusDiv.className = 'reset-info';
     } else {
         spinner.style.display = 'none';
     }
-    
-    // إظهار div الحالة
+
     statusDiv.style.display = 'block';
-    
-    // تمرير للأعلى
+
     statusDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// دالة تعطيل زر الإرسال أثناء التحميل
 function disableResetButton() {
     const sendBtn = document.getElementById('sendResetBtn');
     if (sendBtn) {
@@ -3223,7 +3161,6 @@ function disableResetButton() {
     isSendingReset = true;
 }
 
-// دالة تفعيل زر الإرسال بعد الانتهاء
 function enableResetButton() {
     const sendBtn = document.getElementById('sendResetBtn');
     if (sendBtn) {
@@ -3233,7 +3170,6 @@ function enableResetButton() {
     isSendingReset = false;
 }
 
-// دالة التحقق من صحة البريد الإلكتروني
 function validateResetEmail(email) {
     if (!email || email.trim() === '') {
         showResetStatus('يرجى إدخال البريد الإلكتروني', 'error');
@@ -3249,43 +3185,36 @@ function validateResetEmail(email) {
     return true;
 }
 
-// دالة إرسال رابط إعادة تعيين كلمة المرور
 async function sendPasswordResetEmail() {
-    // منع إرسال متعدد
+
     if (isSendingReset) return;
     
     const email = document.getElementById('resetEmail').value.trim();
-    
-    // التحقق من صحة البريد الإلكتروني
+
     if (!validateResetEmail(email)) return;
     
     try {
-        // إظهار حالة التحميل
+
         showResetStatus('جاري إرسال رابط إعادة التعيين...', 'loading');
         disableResetButton();
         
         console.log('📧 محاولة إرسال رابط إعادة تعيين لـ:', email);
-        
-        // إرسال رابط إعادة تعيين كلمة المرور عبر Firebase
+
         await firebase.auth().sendPasswordResetEmail(email);
-        
-        // عرض رسالة النجاح
+
         showResetStatus('✅ تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد والبريد المزعج.', 'success');
         
         console.log('✅ تم إرسال رابط إعادة التعيين بنجاح');
-        
-        // إعادة تعيين الحقل بعد النجاح
+
         document.getElementById('resetEmail').value = '';
-        
-        // إغلاق النافذة تلقائياً بعد 5 ثوانٍ
+
         setTimeout(() => {
             closeForgotPasswordModal();
         }, 5000);
         
     } catch (error) {
         console.error('❌ خطأ في إرسال رابط إعادة التعيين:', error);
-        
-        // عرض رسالة الخطأ المناسبة
+
         let errorMessage = 'حدث خطأ أثناء إرسال رابط إعادة التعيين';
         
         switch (error.code) {
@@ -3311,16 +3240,14 @@ async function sendPasswordResetEmail() {
         showResetStatus(errorMessage, 'error');
         
     } finally {
-        // إعادة تفعيل زر الإرسال
+
         enableResetButton();
     }
 }
 
-// دالة إعداد مستمعي الأحداث
 function setupPasswordResetListeners() {
     console.log('🔧 إعداد مستمعي نظام إعادة تعيين كلمة المرور...');
-    
-    // 1. رابط نسيت كلمة المرور في نموذج تسجيل الدخول
+
     const forgotLink = document.getElementById('forgotPasswordLink');
     if (forgotLink) {
         forgotLink.addEventListener('click', function(e) {
@@ -3328,26 +3255,22 @@ function setupPasswordResetListeners() {
             openForgotPasswordModal();
         });
     }
-    
-    // 2. زر إغلاق النافذة المنبثقة
+
     const closeBtn = document.getElementById('closeForgotPassword');
     if (closeBtn) {
         closeBtn.addEventListener('click', closeForgotPasswordModal);
     }
-    
-    // 3. زر الإلغاء
+
     const cancelBtn = document.getElementById('cancelResetBtn');
     if (cancelBtn) {
         cancelBtn.addEventListener('click', closeForgotPasswordModal);
     }
-    
-    // 4. زر إرسال الرابط
+
     const sendBtn = document.getElementById('sendResetBtn');
     if (sendBtn) {
         sendBtn.addEventListener('click', sendPasswordResetEmail);
     }
-    
-    // 5. السماح بالإرسال بالضغط على Enter في حقل الإيميل
+
     const resetEmailInput = document.getElementById('resetEmail');
     if (resetEmailInput) {
         resetEmailInput.addEventListener('keypress', function(e) {
@@ -3357,8 +3280,7 @@ function setupPasswordResetListeners() {
             }
         });
     }
-    
-    // 6. إغلاق النافذة بالضغط على ESC
+
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             const forgotModal = document.getElementById('forgotPasswordModal');
@@ -3367,8 +3289,7 @@ function setupPasswordResetListeners() {
             }
         }
     });
-    
-    // 7. إغلاق النافذة بالضغط خارج المحتوى
+
     const modalOverlay = document.getElementById('forgotPasswordModal');
     if (modalOverlay) {
         modalOverlay.addEventListener('click', function(e) {
@@ -3381,15 +3302,12 @@ function setupPasswordResetListeners() {
     console.log('✅ تم إعداد نظام إعادة تعيين كلمة المرور');
 }
 
-// دالة تهيئة النظام
 function initializePasswordResetSystem() {
     setupPasswordResetListeners();
-    
-    // إضافة رسالة مساعدة تلقائية
+
     console.log('🔑 نظام إعادة تعيين كلمة المرور جاهز للاستخدام');
 }
 
-// تحديث دالة تسجيل الدخول لتحسين تجربة المستخدم
 function setupLoginForm() {
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
@@ -3405,11 +3323,10 @@ function setupLoginForm() {
             }
             
             try {
-                // هنا كود تسجيل الدخول الحالي
+
                 const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
                 console.log('✅ تم تسجيل الدخول بنجاح:', userCredential.user.email);
-                
-                // إغلاق نافذة المصادقة
+
                 const authModal = document.getElementById('authModal');
                 if (authModal) {
                     authModal.style.display = 'none';
@@ -3417,14 +3334,12 @@ function setupLoginForm() {
                 
             } catch (error) {
                 console.error('❌ خطأ في تسجيل الدخول:', error);
-                
-                // عرض رسالة خطأ مناسبة
+
                 let errorMessage = 'خطأ في تسجيل الدخول';
                 
                 if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
                     errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
-                    
-                    // اقتراح إعادة تعيين كلمة المرور
+
                     const confirmReset = confirm('هل تريد إعادة تعيين كلمة المرور؟');
                     if (confirmReset) {
                         openForgotPasswordModal();
@@ -3439,22 +3354,18 @@ function setupLoginForm() {
     }
 }
 
-// استدعاء التهيئة عند تحميل الصفحة
 document.addEventListener('DOMContentLoaded', function() {
     console.log('📄 الصفحة محملة، جاري تهيئة أنظمة المصادقة...');
-    
-    // تهيئة نظام إعادة تعيين كلمة المرور
+
     setTimeout(() => {
         initializePasswordResetSystem();
         setupLoginForm();
     }, 1000);
 });
 
-// إضافة النظام إلى الحدث العام لتبديل الصفحات
 function showPage(pageId) {
-    // ... كود تبديل الصفحات الحالي ...
-    
-    // إعادة إعداد المستمعين بعد تبديل الصفحة
+
+
     setTimeout(() => {
         setupPasswordResetListeners();
     }, 300);
@@ -3462,3 +3373,4 @@ function showPage(pageId) {
     </script>
 </body>
 </html>
+
